@@ -1,0 +1,10 @@
+_pycache_/ 
+.pytest_cache/ 
+*.pyc 
+.venv/ 
+.env/ 
+.DS_Store 
+raw data/ 
+*.txt 
+*.csv 
+*.dat 
