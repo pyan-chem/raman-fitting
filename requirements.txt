@@ -1,0 +1,8 @@
+# Raman Spectrum Analyzer dependencies
+numpy
+pandas
+scipy
+matplotlib
+rampy
+PySide6
+pytest
