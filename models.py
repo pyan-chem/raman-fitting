@@ -9,6 +9,7 @@ import pandas as pd
 
 
 PeakShape = Literal["gaussian", "lorentzian", "pseudovoigt"]
+SpectrumType = Literal["raman", "ir_absorbance", "ir_transmittance"]
 
 
 @dataclass(slots=True)
@@ -20,6 +21,14 @@ class LoadedSpectrum:
     delimiter: str
     x_column: int
     y_column: int
+    spectrum_type: SpectrumType = "raman"
+    absorbance_from_transmittance: np.ndarray | None = None
+
+    @property
+    def analysis_y(self) -> np.ndarray:
+        if self.absorbance_from_transmittance is not None:
+            return self.absorbance_from_transmittance
+        return self.y
 
 
 @dataclass(slots=True)

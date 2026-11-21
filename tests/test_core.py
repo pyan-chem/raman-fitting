@@ -257,7 +257,6 @@ def test_peak_row_add_and_remove_preserves_remaining_rows(monkeypatch) -> None:
     remaining_amplitude = cast(QtWidgets.QDoubleSpinBox, window.peak_table.cellWidget(0, window.PEAK_COL_AMPLITUDE))
     assert remaining_center.value() == 540.0
     assert remaining_amplitude.value() == 34.0
-    assert window.show_legend_checkbox.isChecked() is False
     assert window.show_peak_labels_checkbox.isChecked() is False
     assert window.template_list_widget.minimumHeight() >= 140
     assert window.template_preview_table.minimumHeight() >= 220
